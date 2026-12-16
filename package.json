@@ -1,0 +1,28 @@
+{
+  "name": "nom-ocr-reader",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "build:vault": "vite build --mode vault && node tools/inline-dist.mjs",
+    "check:bounds": "node tools/bounds-sweep.mjs .site-check/bounds-results.json",
+    "check:prose": "python3 tools/check-prose.py",
+    "check:chrome": "bash tools/check-chrome-text.sh"
+  },
+  "dependencies": {
+    "@effect/platform-browser": "^4.1.0",
+    "effect": "^4.1.4",
+    "foldkit": "^0.171.1",
+    "katex": "^0.19.1"
+  },
+  "devDependencies": {
+    "@foldkit/vite-plugin": "^0.29.1",
+    "@types/katex": "^0.16.8",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}

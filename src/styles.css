@@ -1,0 +1,2013 @@
+/* Study-C-verified Distill.pub v2 Design System + Optional Institute Black Dark Mode.
+   Source of truth: ~/Projects/home/taste/distill-synthesis/COMPARISON.md
+   All 4 upstream Distill v2 CSS bugs fixed; all 7 Study A CSS-kit drift bugs eliminated;
+   keyboard :focus-visible remediation included; zero webfont downloads. */
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--ground);
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink-strong);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  flex: 1;
+}
+
+.main:focus-visible {
+  outline: none;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 16px;
+  z-index: 40;
+  padding: 8px 12px;
+  background: var(--ink-strong);
+  color: var(--ground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: translateY(12px);
+}
+
+/* ==========================================================================
+   Exact Upstream Distill.pub v2 14-Track Named CSS Grid (Study C L1, L2)
+   ========================================================================== */
+
+.base-grid {
+  display: grid;
+  justify-items: stretch;
+  grid-template-columns: [screen-start] 8px [page-start kicker-start text-start gutter-start middle-start] repeat(8, minmax(0, 1fr)) [text-end page-end gutter-end kicker-end middle-end] 8px [screen-end];
+  grid-column-gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .base-grid {
+    grid-template-columns: [screen-start] 1fr [page-start kicker-start middle-start text-start] repeat(8, 45px) [kicker-end text-end gutter-start] 45px [middle-end] 45px [page-end gutter-end] 1fr [screen-end];
+    grid-column-gap: 16px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .base-grid {
+    grid-template-columns: [screen-start] 1fr [page-start kicker-start] 50px [middle-start] 50px [text-start kicker-end] repeat(8, 50px) [text-end gutter-start] 50px [middle-end] 50px [page-end gutter-end] 1fr [screen-end];
+    grid-column-gap: 16px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .base-grid {
+    grid-template-columns: [screen-start] 1fr [page-start kicker-start] 60px [middle-start] 60px [text-start kicker-end] repeat(8, 60px) [text-end gutter-start] 60px [middle-end] 60px [page-end gutter-end] 1fr [screen-end];
+    grid-column-gap: 32px;
+  }
+}
+
+/* Layout band classes strictly matching upstream v2 (Study C L4, L12) */
+.l-body { grid-column: text; min-width: 0; }
+.l-body-outset { grid-column: middle; min-width: 0; }
+.l-page { grid-column: page; min-width: 0; }
+/* Study C L12 bugfix #2: padding-inline fixes upstream duplicate padding-left */
+.l-screen-inset { grid-column: screen; padding-inline: 16px; min-width: 0; }
+
+/* ==========================================================================
+   Non-Sticky Masthead (Study C L5, C2, T4)
+   ========================================================================== */
+
+.distill-header {
+  position: relative;
+  height: 60px;
+  width: 100%;
+  background: var(--masthead-bg);
+  color: var(--masthead-ink);
+  border-bottom: 1px solid var(--line-subtle);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+}
+
+@media (min-width: 1080px) {
+  .distill-header {
+    height: 70px;
+  }
+}
+
+.distill-header-content {
+  grid-column: page;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+  min-width: 0;
+}
+
+.distill-wordmark {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 200;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.distill-nav {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.distill-nav a {
+  color: var(--masthead-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  text-decoration: none;
+  margin-left: 24px;
+  background: transparent;
+  border: 0;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .distill-nav a:hover {
+    color: var(--masthead-ink-hover);
+  }
+}
+
+@media (max-width: 520px) {
+  .distill-nav a {
+    margin-left: 12px;
+  }
+}
+
+/* ==========================================================================
+   Index Page (Study C L6, T5: 01_home inspired proportions)
+   ========================================================================== */
+
+.d-index-header {
+  padding: 48px 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.d-index-header h1 {
+  grid-column: page;
+  margin: 0 0 12px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15em;
+  color: var(--ink-strong);
+}
+
+.d-index-header p {
+  grid-column: page;
+  margin: 0;
+  max-width: 704px;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.55em;
+  color: var(--ink-body);
+}
+
+.d-index-list {
+  grid-column: page;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.d-index-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 24px 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (min-width: 768px) {
+  .d-index-card {
+    grid-template-columns: 15% minmax(0, 48%) minmax(0, 32%);
+    gap: 0 2.5%;
+    align-items: start;
+  }
+}
+
+.d-index-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.d-peer-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--badge-bg);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.d-index-main {
+  min-width: 0;
+}
+
+.d-index-title {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2em;
+  color: var(--ink-body);
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1000px) {
+  .d-index-title {
+    font-size: 26px;
+  }
+}
+
+.d-index-authors {
+  display: block;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.67);
+  margin-bottom: 8px;
+}
+
+:root[data-theme='dark'] .d-index-authors {
+  color: var(--ink-muted);
+}
+
+.d-index-excerpt {
+  display: block;
+  font-size: 15px;
+  line-height: 1.55em;
+  color: var(--ink-body);
+  overflow-wrap: anywhere;
+}
+
+.d-index-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .d-index-stats {
+    border-left: 0;
+    padding-left: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-index-card:hover .d-index-title {
+    color: var(--accent-link);
+  }
+}
+
+/* ==========================================================================
+   <d-title> + Hero Figure Before Byline + <d-byline> (Study C L7, T3, T5, M12)
+   ========================================================================== */
+
+.d-title {
+  padding: 2rem 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .d-title {
+    padding: 4rem 0 1.5rem;
+  }
+}
+
+.d-title h1 {
+  grid-column: text;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1em;
+  margin: 0 0 0.5rem;
+  color: var(--ink-strong);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .d-title h1 {
+    font-size: 50px;
+  }
+}
+
+.d-title .d-deck {
+  grid-column: text;
+  font-size: 1.2rem;
+  font-weight: 300;
+  line-height: 1.55em;
+  margin: 0;
+  color: var(--ink-strong);
+  overflow-wrap: anywhere;
+}
+
+.d-hero-figure {
+  margin: 2rem 0 0.5rem;
+}
+
+.d-byline {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 1.5rem 0;
+  font-size: 0.8rem;
+  line-height: 1.8em;
+  color: var(--ink-body);
+}
+
+.d-byline-grid {
+  grid-column: text;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+
+@media (min-width: 768px) {
+  /* Study C L7 exact upstream repeat(4, 1fr) */
+  .d-byline-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.d-byline-col {
+  min-width: 0;
+}
+
+.d-byline-col.authors-span {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+
+.d-byline h3 {
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--ink-meta);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  margin: 0 0 4px;
+}
+
+.d-byline p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.d-byline a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   <d-article>, Left-Rail <d-contents> TOC, Right-Gutter <aside> (L8, L9, T3, T5)
+   ========================================================================== */
+
+.d-article {
+  color: var(--ink-body);
+  border-top: 0;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.d-article > p,
+.d-article > ul,
+.d-article > ol,
+.d-article > blockquote,
+.d-article > h2,
+.d-article > h3,
+.d-article > h4,
+.d-article > .d-math-display,
+.d-article > .d-callout,
+.d-article > .d-abstract {
+  grid-column: text;
+  min-width: 0;
+}
+
+/* Left-rail TOC strictly at grid-column: 1 / 4 (Study C L8) */
+.d-contents {
+  grid-column: text;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 1000px) {
+  .d-contents {
+    grid-column: 1 / 4;
+    grid-row: 1 / span 6;
+    justify-self: end;
+    align-self: start;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    padding: 0 3em 0 2em;
+    margin-bottom: 0;
+    max-width: 240px;
+  }
+}
+
+.d-contents h4 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: var(--ink-meta);
+  margin: 0 0 10px;
+}
+
+.d-contents nav > div {
+  margin-bottom: 8px;
+}
+
+.d-contents nav > div > a {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-body);
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-contents nav > div > a:hover {
+    text-decoration: none;
+    color: var(--accent-link);
+  }
+}
+
+.d-abstract {
+  margin: 0 0 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-abstract);
+  font-size: 1.04rem;
+  line-height: 1.65em;
+}
+
+.d-abstract-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-meta);
+  margin: 0 0 6px;
+}
+
+.d-article p,
+.d-article ul,
+.d-article ol {
+  font-size: 14px;
+  line-height: 1.7em;
+  margin: 0 0 1em;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .d-article p,
+  .d-article ul,
+  .d-article ol {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .d-article p,
+  .d-article ul,
+  .d-article ol {
+    font-size: 1.06rem;
+  }
+}
+
+.d-article ul,
+.d-article ol {
+  padding-left: 1.5em;
+}
+
+.d-article li {
+  margin-bottom: 0.4em;
+}
+
+/* Study C T3: d-article h2/h3/h4 inherit rgba(0,0,0,0.8) */
+.d-article h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25em;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  margin: 2rem 0 1.5rem;
+  color: inherit;
+}
+
+@media (min-width: 1024px) {
+  .d-article h2 {
+    font-size: 36px;
+  }
+}
+
+.d-article h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4em;
+  margin: 2em 0 1em;
+  color: inherit;
+}
+
+@media (min-width: 1024px) {
+  .d-article h3 {
+    font-size: 20px;
+  }
+}
+
+.d-article h4 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4em;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  margin: 1.6em 0 0.75em;
+  color: inherit;
+}
+
+/* Monochrome prose links (Study C T9, M1: 0ms snap) */
+.d-article a:not(.d-colab-root):not(.d-next-report):not(.d-toc-link) {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--link-underline);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-article a:not(.d-colab-root):not(.d-next-report):not(.d-toc-link):hover {
+    border-bottom-color: var(--link-underline-hover);
+  }
+}
+
+.d-article blockquote {
+  font-style: italic;
+  color: var(--ink-muted);
+  border-left: 2px solid var(--line-strong);
+  padding-left: 2em;
+  margin: 1.2em 0;
+}
+
+/* Right-margin <aside> (Study C L9: 152px gutter, 12px/1.6em) */
+.d-aside {
+  grid-column: text;
+  font-size: 12px;
+  line-height: 1.6em;
+  color: var(--ink-muted);
+  border-left: 2px solid var(--line);
+  padding-left: 12px;
+  margin: 0.5rem 0 1.25rem;
+}
+
+@media (min-width: 1000px) {
+  .d-aside {
+    grid-column: gutter;
+    border-left: 0;
+    padding-left: 0;
+    margin: 0;
+    align-self: start;
+  }
+}
+
+/* ==========================================================================
+   KaTeX Harmonization & Code Styling (Study C T7, T8)
+   ========================================================================== */
+
+.katex {
+  font-size: 1.18em;
+  color: var(--ink-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.d-math-display {
+  margin: 0.5em 0 1em;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.d-math-display .katex-display {
+  text-align: left;
+  padding: 8px 0;
+  margin: 0.5em 0 0.5em 1em;
+}
+
+/* Study C T8 exact upstream v2 inline & block code */
+.d-article code {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  padding: 4px 7px;
+  background: var(--surface-code);
+  border-radius: 2px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Tables & Callouts (Study C C4, C5, §5)
+   ========================================================================== */
+
+.d-table-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.d-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.d-table thead th {
+  text-align: left;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink-strong);
+}
+
+.d-table tbody td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line-row);
+}
+
+.d-table-caption {
+  font-size: 12px;
+  line-height: 1.5em;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+
+.d-callout {
+  margin: 1.25rem 0;
+  padding: 14px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface-shaded);
+}
+
+.d-callout-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--ink-strong);
+}
+
+.d-callout-body {
+  font-size: 14px;
+  line-height: 1.6em;
+  margin: 0;
+  color: var(--ink-body);
+}
+
+/* ==========================================================================
+   Inline Citations, Footnotes & Frosted <d-hover-box> (Study C C7, T9, M4)
+   ========================================================================== */
+
+.d-hover-note {
+  display: inline;
+}
+
+.d-cite-trigger,
+.d-footnote-trigger {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  margin: 0 1px;
+  color: var(--accent-cite);
+  font-family: inherit;
+  font-size: 75%;
+  line-height: 1.1em;
+  position: relative;
+  top: -2px;
+  cursor: pointer;
+}
+
+.d-footnote-trigger {
+  vertical-align: baseline;
+  top: -0.5em;
+  line-height: 1em;
+}
+
+/* Sole backdrop-filter surface across Distill v2 (Study C C7) */
+.d-hover-box-panel {
+  position: absolute;
+  z-index: 50;
+  background: var(--surface-hover-box);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 0 7px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  color: var(--ink-body);
+}
+
+.d-hover-box-inner {
+  padding: 14px 18px;
+}
+
+.d-hover-box-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-strong);
+}
+
+.d-hover-box-title a {
+  color: var(--accent-link);
+  text-decoration: none;
+}
+
+.d-hover-box-body {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.d-hover-box-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-meta);
+}
+
+.d-hover-box-meta a {
+  color: var(--accent-cite);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Interactive Figures, Shaded Bands, Data-Ontology Radii & <d-slider> (C8, M3, M7)
+   ========================================================================== */
+
+.d-figure {
+  margin: 1.75rem 0;
+  min-width: 0;
+}
+
+.d-shaded-band {
+  grid-column: screen;
+  display: grid;
+  grid-template-columns: inherit;
+  grid-column-gap: inherit;
+  background: var(--surface-shaded);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0;
+  margin: 2rem 0;
+}
+
+.d-figure-stage {
+  background: var(--ground);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+/* Border-radius data ontology (Study C C8) */
+.d-radius-tensor { border-radius: 0; }
+.d-radius-tile { border-radius: 4px; }
+.d-radius-container { border-radius: 5px; }
+.d-radius-organic { border-radius: 8px; }
+
+.figure-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-shaded);
+}
+
+.d-slider-control {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 170px;
+  flex: 1 1 200px;
+}
+
+.d-slider-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.d-slider-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-strong);
+}
+
+/* Decoupled Hit-Target Law: 3px visual track, 13px #ff6600 knob, 36px hit target (M3, M7) */
+.d-slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+.d-slider-input::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--line-strong);
+  border-radius: 2px;
+}
+
+.d-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--accent-signal);
+  border: 0;
+  transition: transform 160ms var(--ease-out);
+}
+
+.d-slider-input:active::-webkit-slider-thumb {
+  transform: scale(1.5);
+}
+
+.d-slider-input::-moz-range-track {
+  height: 3px;
+  background: var(--line-strong);
+  border-radius: 2px;
+}
+
+.d-slider-input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent-signal);
+  border: 0;
+  transition: transform 160ms var(--ease-out);
+}
+
+.d-slider-input:active::-moz-range-thumb {
+  transform: scale(1.5);
+}
+
+.d-radio-control {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.d-radio-control legend {
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding: 0;
+}
+
+.d-radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.d-radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--ground);
+  cursor: pointer;
+}
+
+.figure-play-toggle {
+  margin-left: auto;
+  /* Pause/Play swap must not resize the button under the pointer. */
+  min-width: 3.625rem;
+  text-align: center;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--ground);
+  color: var(--ink-body);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.figure-play-toggle:active {
+  transform: scale(0.97);
+}
+
+.figure-canvas {
+  display: block;
+  width: 100%;
+}
+
+.figure-story {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-shaded);
+}
+
+.figure-story-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.figure-story-step {
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--ground);
+  color: var(--ink-strong);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.figure-story-step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.figure-story-step:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.figure-story-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-meta);
+}
+
+.figure-story-caption {
+  margin: 0;
+  flex: 1 1 260px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+/* Study C L12 bugfix #1: valid selector for bold caption lead-in */
+.d-figure figcaption,
+.d-formula-figure figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5em;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 1024px) {
+  .d-figure figcaption,
+  .d-formula-figure figcaption {
+    font-size: 13px;
+  }
+}
+
+.d-figure figcaption b,
+.d-figure figcaption strong,
+.d-formula-figure figcaption b,
+.d-formula-figure figcaption strong {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+/* Study C M11: .colab-root reproducible notebook badge */
+.d-colab-root {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line-subtle);
+  border-bottom-color: rgba(0, 0, 0, 0.15);
+  font-size: 11px;
+  font-weight: 300;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-meta);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-colab-root:hover {
+    color: var(--ink-body);
+    border-color: var(--line-strong);
+  }
+}
+
+/* FormulaPlot side-by-side layout */
+.d-formula-figure {
+  margin: 1.5rem 0;
+}
+
+.d-formula-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--ground);
+}
+
+@media (min-width: 768px) {
+  .d-formula-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
+
+/* Next report navigation */
+.d-next-report {
+  grid-column: text;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 2.5rem;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--ink-strong);
+}
+
+.d-next-report-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--ink-meta);
+}
+
+.d-next-report-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   <d-appendix> & #242828 <distill-footer> (Study C L11, C2)
+   ========================================================================== */
+
+.d-appendix {
+  border-top: 1px solid var(--line);
+  background: var(--surface-shaded);
+  padding: 48px 0;
+  font-size: 0.82rem;
+  line-height: 1.7em;
+  color: var(--ink-meta);
+}
+
+.d-appendix h3 {
+  grid-column: text;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-appendix-h);
+  margin: 1.5rem 0 0.5rem;
+}
+
+@media (min-width: 1000px) {
+  .d-appendix h3 {
+    grid-column: page-start / text-start;
+    margin: 0;
+  }
+}
+
+.d-appendix-body {
+  grid-column: text;
+  min-width: 0;
+  margin-bottom: 1.75rem;
+}
+
+.d-appendix-body ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.d-appendix-body li {
+  margin-bottom: 0.6rem;
+}
+
+.d-appendix-body a {
+  color: var(--accent-link);
+  text-decoration: none;
+}
+
+.d-bibtex {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 15px;
+  overflow-x: auto;
+  color: var(--ink-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d-slider-input::-webkit-slider-thumb,
+  .d-slider-input::-moz-range-thumb {
+    transition: none;
+  }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* Study C L12 bugfix #4: clean print hiding for distill-header & distill-footer */
+@media print {
+  .distill-header,
+  .skip-link {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   SHARE MENU (byline popover + share-card sheet)
+
+   Promoted from the prototype: "Quiet" shell, "Card" as one destination.
+   Motion budget: 140 ms in / 100 ms out for the popover, 180 / 140 for the
+   card sheet. Only opacity and transform move; visibility is transitioned so
+   nothing depends on a JS timer to disappear. Trigger-anchored, so the
+   transform-origin is the button's top-right corner.
+   ========================================================================== */
+
+.d-share {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.d-share-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-body);
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-share-trigger:hover {
+    background: var(--surface-code);
+    border-color: var(--line-strong);
+  }
+}
+
+.d-share-trigger:active {
+  transform: scale(0.97);
+}
+
+.d-share-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.d-share-pop {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 300px;
+  padding: 12px;
+  transform-origin: top right;
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09), 0 1px 3px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px) scale(0.97);
+  transition:
+    opacity 100ms var(--ease-out),
+    transform 100ms var(--ease-out),
+    visibility 0s linear 100ms;
+}
+
+.d-share[data-open='true'] .d-share-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 140ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.d-share-pop:focus {
+  outline: none;
+}
+
+.d-share-label {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-meta);
+}
+
+.d-share-url {
+  overflow: hidden;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background: var(--surface-code);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.d-share-rows {
+  display: flex;
+  flex-direction: column;
+  margin: 6px -6px -6px;
+}
+
+.d-share-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-share-row:hover {
+    background: var(--surface-code);
+  }
+}
+
+.d-share-row:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.d-share-icon {
+  display: flex;
+  flex: none;
+  color: var(--ink-muted);
+}
+
+.d-share-row-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.d-share-status {
+  flex: none;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--accent-link);
+}
+
+.d-share-hint {
+  flex: none;
+  font-size: 0.66rem;
+  color: var(--ink-meta);
+}
+
+.d-share-rule {
+  height: 1px;
+  margin: 6px 6px;
+  background: var(--line-subtle);
+}
+
+/* Share-card sheet */
+
+.d-share-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(15, 46, 61, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 140ms var(--ease-out),
+    visibility 0s linear 140ms;
+}
+
+.d-share[data-card='true'] .d-share-backdrop {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 160ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.d-share-sheet {
+  position: fixed;
+  z-index: 71;
+  top: 12vh;
+  left: 50%;
+  width: min(560px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--ground);
+  box-shadow: 0 22px 56px rgba(15, 46, 61, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(6px) scale(0.99);
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 140ms var(--ease-out),
+    visibility 0s linear 140ms;
+}
+
+.d-share[data-card='true'] .d-share-sheet {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.d-share-sheet:focus {
+  outline: none;
+}
+
+.d-share-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.d-share-sheet-label {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-meta);
+}
+
+.d-share-sheet-close {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-share-sheet-close:hover {
+    background: var(--surface-code);
+    color: var(--ink-body);
+  }
+}
+
+.d-share-sheet-close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.d-share-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.d-share-sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.d-share-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--focus-ring);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-share-primary:hover {
+    background: #123b4e;
+  }
+}
+
+.d-share-primary:focus-visible,
+.d-share-secondary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.d-share-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-share-secondary:hover {
+    background: var(--surface-code);
+    border-color: var(--line-strong);
+  }
+}
+
+.d-share-note {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-meta);
+}
+
+@media (max-width: 520px) {
+  .d-share-pop {
+    width: calc(100vw - 40px);
+    right: 0;
+  }
+
+  .d-share-sheet-actions {
+    flex-wrap: wrap;
+  }
+
+  .d-share-primary {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .d-share-secondary {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .d-share-note {
+    flex: 1 1 100%;
+    margin-left: 0;
+    text-align: right;
+  }
+}
+
+/* Reduced motion: keep the state change legible, drop the travel. */
+@media (prefers-reduced-motion: reduce) {
+  .d-share-pop,
+  .d-share[data-open='true'] .d-share-pop,
+  .d-share-sheet,
+  .d-share[data-card='true'] .d-share-sheet,
+  .d-share-trigger,
+  .d-share-row,
+  .d-share-primary,
+  .d-share-secondary {
+    transform: none;
+    transition:
+      opacity 120ms linear,
+      visibility 0s linear 0s;
+  }
+}
+
+/* ==========================================================================
+   TOUCH & PLATFORM (mobile-native pass)
+
+   Capability-queried, never device-sniffed: coarse pointers get 44px hit
+   areas, every tappable control gets touch-action: manipulation (no 300ms
+   delay, no double-tap zoom), and the grey iOS tap flash is replaced by the
+   site's own :active / :focus-visible states.
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+a,
+button,
+kbd,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button,
+.distill-nav a,
+.distill-wordmark,
+.d-theme-btn {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 44px minimum touch target for controls that are visually smaller. */
+@media (pointer: coarse) {
+  .distill-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .d-share-trigger {
+    min-height: 40px;
+    padding-inline: 12px;
+  }
+
+  .figure-play-toggle {
+    min-height: 40px;
+    padding-inline: 14px;
+  }
+
+  .figure-story-step {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .d-toc-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
+
+/* While the filter sheet is modal, the page behind must not scroll. Applied
+   only on coarse pointers: on desktop it would remove the scrollbar and shift
+   the layout by its width. */
+@media (pointer: coarse) {
+  html.d-sheet-open,
+  html.d-sheet-open body {
+    overflow: hidden;
+  }
+}
+
+/* Modals must not chain their scroll to the page behind them. */
+.d-share-sheet,
+.d-hover-box-panel {
+  overscroll-behavior: contain;
+}
+
+/* Notch / rounded-corner insets when installed or in landscape. */
+.distill-header-content {
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+
+/* ==========================================================================
+   DESIGN-ENGINEERING PASS
+
+   The brand never truncates; focus is visible on the ink ground; selection
+   uses the signal tint rather than the OS blue.
+   ========================================================================== */
+
+/* At 320px the redundant "Articles" link (the wordmark links home too) was
+   squeezing the wordmark into "Course name — …". Drop the duplicate instead. */
+@media (max-width: 520px) {
+  .distill-nav > a[href='#/'] {
+    display: none;
+  }
+
+  .distill-header-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Focus on the masthead: the global ring is the same slate as the header. */
+.distill-header :focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Selection carries the site's signal tint, not the browser default blue. */
+/* Touch finish for the share surfaces (44px rows and close button). */
+@media (pointer: coarse) {
+  .d-filter-trigger {
+    min-height: 44px;
+  }
+
+  .d-share-row {
+    min-height: 44px;
+  }
+
+  .d-share-sheet-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .d-share-primary,
+  .d-share-secondary {
+    min-height: 44px;
+  }
+}
+
+/* ==========================================================================
+   INDEX FILTERS (Chain B)
+
+   One control set: inline beside the list on desktop, reparented into a
+   native <dialog> bottom sheet on phones. Only transform and opacity move;
+   the sheet is a modal, so the dialog supplies focus containment, Escape and
+   an inert background without a library.
+   ========================================================================== */
+
+filter-panel {
+  display: block;
+  grid-column: page;
+}
+
+.d-filter {
+  margin: 0 0 20px;
+}
+
+.d-filter-inline {
+  display: flex;
+}
+
+filter-panel[data-mobile] .d-filter-inline {
+  display: none;
+}
+
+.d-filter-trigger {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+filter-panel[data-mobile] .d-filter-trigger {
+  display: inline-flex;
+}
+
+filter-panel[data-filtered] .d-filter-trigger {
+  border-color: var(--line-strong);
+}
+
+.d-filter-trigger-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--focus-ring);
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.d-filter-trigger-count:empty {
+  display: none;
+}
+
+.d-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.d-filter-tracks {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.d-filter-track {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    background-color 120ms var(--ease-out),
+    color 120ms var(--ease-out);
+}
+
+.d-filter-track:last-child {
+  border-right: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-filter-track:hover {
+    background: var(--surface-code);
+  }
+}
+
+.d-filter-track:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.d-filter-search {
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink-meta);
+  background: var(--ground);
+}
+
+.d-filter-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+}
+
+.d-filter-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.d-filter-count {
+  margin-left: auto;
+  color: var(--ink-meta);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.d-filter-empty {
+  grid-column: page;
+  margin: 0;
+  padding: 28px 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+/* ---- bottom sheet ---- */
+
+.d-filter-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0 auto;
+  width: min(560px, 100%);
+  max-width: 100%;
+  max-height: 86dvh;
+  padding: 6px 18px calc(18px + env(safe-area-inset-bottom));
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--ground);
+  color: var(--ink-body);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translateY(0);
+  transition: transform 260ms var(--ease-out);
+  --sheet-p: 0;
+}
+
+@starting-style {
+  .d-filter-sheet[open] {
+    transform: translateY(100%);
+  }
+}
+
+.d-filter-sheet::backdrop {
+  background: rgba(15, 46, 61, 0.35);
+  opacity: calc(1 - var(--sheet-p, 0) * 0.6);
+}
+
+.d-filter-grip {
+  width: 36px;
+  height: 4px;
+  margin: 6px auto 10px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  touch-action: none;
+}
+
+.d-filter-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  touch-action: none;
+}
+
+.d-filter-sheet-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-meta);
+}
+
+.d-filter-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.d-filter-close:focus-visible,
+.d-filter-done:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.d-filter-sheet-foot {
+  margin-top: 16px;
+}
+
+.d-filter-done {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--focus-ring);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+filter-panel[data-mobile] .d-filter-controls {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+filter-panel[data-mobile] .d-filter-tracks {
+  display: flex;
+}
+
+filter-panel[data-mobile] .d-filter-track {
+  flex: 1 1 0;
+  height: 44px;
+}
+
+filter-panel[data-mobile] .d-filter-search {
+  /* In a column flex container flex-basis sets the HEIGHT, which made the
+     field 220px tall; pin it to its row. */
+  flex: 0 0 auto;
+  max-width: none;
+  height: 44px;
+}
+
+/* 16px keeps iOS from zooming the page when the field takes focus. */
+filter-panel[data-mobile] .d-filter-search input {
+  font-size: 16px;
+}
+
+filter-panel[data-mobile] .d-filter-count {
+  margin: 0;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d-filter-sheet,
+  .d-filter-track {
+    transition: none;
+  }
+}
