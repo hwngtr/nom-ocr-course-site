@@ -1,5 +1,7 @@
 # Nôm OCR — Project WS26
 
+Live site: [nomocr.hwngtr.dev](https://nomocr.hwngtr.dev)
+
 Interactive companion reader for the VGU WS 2026 Project Course,
 **Confidence-Weighted Nôm OCR**. Each of the fifteen weeks is re-authored as a
 Distill-style report with hand-drawn interactive figures. The course flows from
